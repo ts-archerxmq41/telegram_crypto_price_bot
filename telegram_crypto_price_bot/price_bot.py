@@ -21,10 +21,10 @@
 #
 # Imports
 #
-from telegram_crypto_price_bot.bot_base import BotBase
-from telegram_crypto_price_bot.coin_info_scheduler import CoinInfoScheduler
-from telegram_crypto_price_bot.price_bot_config_cfg import PriceBotConfigCfg
-from telegram_crypto_price_bot.price_bot_handlers_cfg import PriceBotHandlersCfg
+from telegram_crypto_price_bot.bot.bot_base import BotBase
+from telegram_crypto_price_bot.bot.bot_config_cfg import BotConfigCfg
+from telegram_crypto_price_bot.bot.bot_handlers_cfg import BotHandlersCfg
+from telegram_crypto_price_bot.coin_info.coin_info_scheduler import CoinInfoScheduler
 
 
 #
@@ -40,8 +40,8 @@ class PriceBot(BotBase):
     def __init__(self,
                  config_file: str) -> None:
         super().__init__(config_file,
-                         PriceBotConfigCfg,
-                         PriceBotHandlersCfg)
+                         BotConfigCfg,
+                         BotHandlersCfg)
         # Initialize coin info scheduler
         self.coin_info_scheduler = CoinInfoScheduler(self.client,
                                                      self.config,
